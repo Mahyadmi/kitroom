@@ -235,6 +235,9 @@ async function draw() {
 }
 
 function signIn() {
+  // Clear the last person's page so the next one never sees it.
+  $('main').innerHTML = ''; $('nav').innerHTML = ''; $('toast').hidden = true;
+  Object.assign(filter, { q: '', type: '', status: '', page: 0 });
   $('app').hidden = true; $('sign').hidden = false;
   $('sign').className = 'sign';
   const demo = (role, name, text) => `<button class="btn" data-a="demo" data-v="${role}">${name}<br><span class="hint">${text}</span></button>`;
