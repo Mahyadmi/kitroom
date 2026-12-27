@@ -1,0 +1,27 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: kitroom, POSTGRES_PASSWORD: kitroom, POSTGRES_DB: kitroom }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U kitroom" --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet build Kitroom.slnx
+      - name: Start a demo copy and a real copy
+        run: |
+          PGPASSWORD=kitroom psql -h localhost -U kitroom -c 'CREATE DATABASE kitroom_real'
+          cd src/Kitroom
+          DEMO=true PORT=5080 SIGN_IN_LIMIT=1000 dotnet run --no-build --no-launch-profile &
+          DATABASE_URL=postgres://kitroom:kitroom@localhost/kitroom_real ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD="first password 1" PORT=5081 SIGN_IN_LIMIT=1000 dotnet run --no-build --no-launch-profile &
+          for port in 5080 5081; do curl --retry 30 --retry-delay 1 --retry-all-errors -fsS localhost:$port/health; done
+      - run: dotnet run --no-build --project tests/Kitroom.Tests
+        env: { KITROOM_DEMO_URL: "http://localhost:5080", KITROOM_REAL_URL: "http://localhost:5081" }

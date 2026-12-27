@@ -1,0 +1,15 @@
+# Render blueprint for the public demo. Render asks for DATABASE_URL when you create it.
+services:
+  - type: web
+    name: kitroom
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO
+        value: "true"
+      - key: HELPDESK_URL
+        value: https://patchbay-helpdesk.onrender.com

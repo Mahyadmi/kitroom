@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Kitroom IT portal</title>
+<meta name="description" content="Request equipment and access, track every asset and run starter and leaver checklists.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript>Kitroom needs JavaScript to run.</noscript>
+<div id="sign" hidden></div>
+<div id="app" hidden>
+  <header class="strip">
+    <div class="top">
+      <div class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Kitroom</div>
+      <div class="as"><span id="who"></span><button data-a="account">Account</button></div>
+    </div>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer id="foot" hidden><span>Demo for Larkfield, a made-up company. It resets every few hours.</span><button data-a="reset">Reset demo now</button></footer>
+</div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

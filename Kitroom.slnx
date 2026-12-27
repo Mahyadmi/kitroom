@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Kitroom/Kitroom.csproj" />
+  <Project Path="tests/Kitroom.Tests/Kitroom.Tests.csproj" />
+</Solution>
