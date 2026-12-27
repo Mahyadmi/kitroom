@@ -1,4 +1,10 @@
-# Render blueprint for the public demo. Render asks for DATABASE_URL when you create it.
+# Render blueprint for the public demo. Render creates the database and passes its address to the app.
+databases:
+  - name: kitroom-db
+    plan: free # Free databases on Render stop after 30 days. The demo data reloads into a new one.
+    region: frankfurt
+    ipAllowList: [] # Only services in the same Render account can connect.
+
 services:
   - type: web
     name: kitroom
@@ -8,7 +14,9 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: kitroom-db
+          property: connectionString
       - key: DEMO
         value: "true"
       - key: HELPDESK_URL

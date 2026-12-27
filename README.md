@@ -58,6 +58,6 @@ Email notifications, single sign-on with Microsoft Entra ID and photo attachment
 
 ## Put the demo online
 
-1. Create a free PostgreSQL database at [Neon](https://neon.com) and copy its connection string.
-2. In [Render](https://render.com), choose New, then Blueprint, and pick this repository.
-3. Paste the connection string as `DATABASE_URL`.
+In [Render](https://render.com), choose New, then Blueprint, and pick this repository. The blueprint creates the app and a free PostgreSQL database, and connects them.
+
+Render's free databases stop after 30 days. For a longer life, use any other PostgreSQL host and set `DATABASE_URL` to its address.
