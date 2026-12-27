@@ -2,6 +2,8 @@
 
 An IT asset and onboarding portal. Staff ask for equipment or access, their manager approves it, and IT hands it over and tracks it until it comes back.
 
+**[Try the live demo](https://kitroom-50n3.onrender.com)** as IT, a manager or a member of staff. It sleeps when nobody is using it, so it can take a minute to open.
+
 ![IT overview](docs/overview.png)
 
 ## What it does
